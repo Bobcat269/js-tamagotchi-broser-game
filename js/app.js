@@ -22,23 +22,36 @@ let sleepinessElement = document.getElementById("sleepiness-stat");
 
 //Updates Display
 function pushDisplay() {
+game.pet.hunger-=1
+game.pet.sleepiness-=1
+game.pet.boredom-=1
 boredomElement.textContent = game.pet.boredom
 hungerElement.textContent = game.pet.hunger
 sleepinessElement.textContent = game.pet.sleepiness
+if (game.pet.sleepiness==0) {
+        alert("Your pet has died of exhaustion!")
+    } else if (game.pet.boredom==0) {
+        alert("Your pet has died of boredom!")
+    } else if (game.pet.hunger==0) {
+        alert("Your pet has starved to death!")
+    } else {
+        console.log("Do nothing");
+        
+    }
 }
 
 function feed() {
-game.pet.hunger++
+game.pet.hunger+=4
 pushDisplay();
 }
 
 function play() {
-game.pet.boredom++
+game.pet.boredom+=4
 pushDisplay();
 }
 
 function lullaby() {
-game.pet.sleepiness++
+game.pet.sleepiness+=4
 pushDisplay();
 }
 
@@ -53,20 +66,21 @@ begin();
 playElement.addEventListener(`click`, () => {
     console.log("ping boredom event");
     play();
-    pushDisplay();
+    // pushDisplay();
+    
     
 });
 
 feedElement.addEventListener(`click`, () => {
     console.log("ping hunger event");
     feed();
-    pushDisplay();
+    // pushDisplay();
     
 });
 
 sleepElement.addEventListener(`click`, () => {
     console.log("ping sleep event");
     lullaby();
-    pushDisplay();
+    // pushDisplay();
     
 });
